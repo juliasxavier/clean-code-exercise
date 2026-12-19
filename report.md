@@ -49,10 +49,33 @@ Which helped you, which got in your way, and which would you keep in your next p
 <!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
 ### What I did
+In this exercise, I learned about writing unit tests for the Pig game. I already had some knowledge of the Arrange-Act-Assert pattern from previous courses, but fixtures, parametrization and coverage were new topics for me. 
+Fixtures were very useful to learn about, since we often need the same game setup to test different parts of the code. Another userful feature for testing is parametrization, which allow us to test the same behaviour in multiple scenarios. 
+The Coverage tools show which lines and branches of the progream have been execured during testing but it raises the question weather a program with 100% coverage means a program without bugs. A test can still pass, even when part of the code contains a bug because it depends on how the test is being written. 
+
+At the end of this exercise, we could see that 100% coverage was achieved and all tests were passing, but none of the existing tests checked what happened when a player reached exactly 20 points needed to win the game. Adding the following test reveiled the bug:
+
+```python
+def test_a_score_exactly_at_the_goal_wins(game):
+    game.die = FakeDie(6, 6, 4, 4)
+    for _ in range(4):
+        game.roll()
+
+    game.hold()
+
+    assert game.winner == "Ada"
+```
+
+The operator used to check if the player has reached the necessary points was wrong (`>` instead of `>=`). This example shows how the coverage do not garantee that all scenarios were properly tested.
+
 
 ### An open question
+What does 100 % coverage tell you, and what does it not? Is a low coverage more or less informative than a high?
+
+In my perception, low coverage can be more informative since it clearly indicates which parts of the code have not been executed during testing, making the developer to investigate and think towards this result. High coverage requires the developer to be more analytical, achieving high coverage may give the impression that the tests created were sufficient. But this is exactly the point of my question: How do I know how many tests are necessary, when we know that a 100% coverage does not garantee that the program is free bugs. 
 
 ### What I think now
+Writing tests requires more than just covering all areas of the program. I also understand the importance of  writing tests before fixing code, especially a failing test, as this allow us to identify problems that might go unnoticed and to verify if the changes actually solved the problem.
 
 ## 4 TDD
 
