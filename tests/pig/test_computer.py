@@ -67,7 +67,6 @@ def test_limit_can_be_chosen_hold_at_10_holds_at_10(game):
     assert not strategy.wants_to_roll(game)
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt does not check if holds win the game")
 def test_holds_below_the_limit_when_holding_wins_the_game(game):
     strategy = HoldAt()
     game.turn_total = 5
